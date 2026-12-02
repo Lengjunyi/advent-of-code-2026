@@ -10,3 +10,14 @@ python day01.py input01.txt
 ```
 
 官方示例：`186276`。个人输入不提交到仓库。
+
+## Day 2 · Fulminating Farmland
+
+用 `std::accumulate` 和 lambda 按顺序累积位置，每步前进 1–6 格。
+
+```sh
+c++ -std=c++17 -O2 day02.cpp -o /tmp/aoc2026-day02
+/tmp/aoc2026-day02 < input02.txt
+```
+
+第一部分官方示例：`obbvb → 16`、`roygbv → 11`、`vbgyor → 30`、`vvvvvv → 35`。
