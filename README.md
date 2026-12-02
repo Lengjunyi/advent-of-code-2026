@@ -14,6 +14,7 @@ python day01.py input01.txt
 ## Day 2 · Fulminating Farmland
 
 用 `std::accumulate` 和 lambda 按顺序累积位置，每步前进 1–6 格。
+第二部分按 `r → v → b → g → y → o` 分组重排：同色移动 6 格，耗尽后选择剩余颜色中距离最远的颜色。依次输出两部分答案。
 
 ```sh
 c++ -std=c++17 -O2 day02.cpp -o /tmp/aoc2026-day02
@@ -21,3 +22,4 @@ c++ -std=c++17 -O2 day02.cpp -o /tmp/aoc2026-day02
 ```
 
 第一部分官方示例：`obbvb → 16`、`roygbv → 11`、`vbgyor → 30`、`vvvvvv → 35`。
+第二部分官方示例：`rybryb → 32`、`vrvbvg → 33`、`groovyyoyo → 55`。
