@@ -23,3 +23,13 @@ c++ -std=c++17 -O2 day02.cpp -o /tmp/aoc2026-day02
 
 第一部分官方示例：`obbvb → 16`、`roygbv → 11`、`vbgyor → 30`、`vvvvvv → 35`。
 第二部分官方示例：`rybryb → 32`、`vrvbvg → 33`、`groovyyoyo → 55`。
+
+## Day 3 · Foggy Forest
+
+Haskell：将每行编码为任意精度整数。对边长 `d`，将相距 `d` 行的两个位图及各自右移 `d` 位的结果取交集，再用 `popCount` 统计正方形。
+
+```sh
+runghc day03.hs < input03.txt
+```
+
+第一部分示例：间隔排列的 3×3 棵树有 `5` 个正方形，填满树的 5×5 地图有 `30` 个。
