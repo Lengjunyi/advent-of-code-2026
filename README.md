@@ -52,12 +52,10 @@ ruby day04.rb < input04.txt
 
 ## Day 5 · Rhythmic Factory
 
-SQLite：按钮与状态存入表，`INSERT OR IGNORE ... SELECT` 每轮展开一次按键，保留旧状态并用主键去重。执行三轮后求和；`printf('%o', value)` 实现八进制按钮。
+SQLite：两部分共用递归 CTE 和按键逻辑，`printf('%o', value)` 实现八进制按钮。第一部分限制三步；第二部分限制数值为 `0–9999`，步数固定为零，使 `UNION` 按数值去重并扩展至没有新状态。
 
 ```sh
 sqlite3 /tmp/aoc2026-day05.db < day05.sql
 ```
 
-从当前目录的 `input05.txt` 读取按钮；每次运行重建该数据库中的 `states`、`buttons` 表及 `next_states` 视图。官方示例：`4268`。
-
-第二部分为 `0–9999` 预计算有效按键转移，用递归 CTE 的 `UNION` 去重并扩展至没有新状态，最终可达数字写回 `states` 表。超出四位的操作无需新增状态。依次输出两部分答案；第二部分官方示例：`35332647`。
+从当前目录的 `input05.txt` 读取按钮；每次运行重建 `states`、`buttons` 表。去重后的两部分状态均保存在 `states(part, value)` 中，依次输出两部分答案。官方示例：`4268`、`35332647`。
