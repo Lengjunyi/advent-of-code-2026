@@ -49,3 +49,13 @@ ruby day04.rb < input04.txt
 第一部分官方示例：`16`。
 
 第二部分将所有条码直接拼接，再求最短周期。依次输出两部分答案。
+
+## Day 5 · Rhythmic Factory
+
+SQLite：按钮与状态存入表，`INSERT OR IGNORE ... SELECT` 每轮展开一次按键，保留旧状态并用主键去重。执行三轮后求和；`printf('%o', value)` 实现八进制按钮。
+
+```sh
+sqlite3 /tmp/aoc2026-day05.db < day05.sql
+```
+
+从当前目录的 `input05.txt` 读取按钮；每次运行重建该数据库中的 `states`、`buttons` 表及 `next_states` 视图。官方示例：`4268`。
