@@ -5,7 +5,6 @@ my %graph;
 while (<STDIN>) {
     my ($u, @neighbors) = /\d+/g;
     next unless defined $u;
-    $graph{$u} //= {};
     $graph{$u}{$_} = $graph{$_}{$u} = 1 for @neighbors;
 }
 
@@ -28,12 +27,9 @@ for my $d (1 .. 2 * $side) {
 print $grid[$side / 2][$side / 2], "\n";
 
 my @anchors = @ARGV ? @ARGV : (47, 30, 29, 59, 56, 35, 2026);
-my $target = pop @anchors;
-my @delta = ($anchors[2] - $anchors[0], $anchors[3] - $anchors[1]);
-my @axes = abs($pos{2}[0] - $pos{1}[0]) == abs($delta[0]) ? (0, 1) : (1, 0);
-my @answer = map {
-    my $axis = $axes[$_];
-    $anchors[$_] + ($pos{$target}[$axis] - $pos{1}[$axis])
-        * ($delta[$_] * ($pos{2}[$axis] - $pos{1}[$axis]) <=> 0)
-} (0, 1);
-print join(',', @answer), "\n";
+my @delta = map { $anchors[$_ + 2] - $anchors[$_] } (0, 1);
+print join(',', map {
+    my $axis = abs($pos{2}[0] - $pos{1}[0]) == abs($delta[$_]) ? 0 : 1;
+    $anchors[$_] + ($pos{$anchors[-1]}[$axis] - $pos{1}[$axis])
+        * $delta[$_] / ($pos{2}[$axis] - $pos{1}[$axis])
+} (0, 1)), "\n";
