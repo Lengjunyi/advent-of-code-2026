@@ -59,3 +59,13 @@ sqlite3 /tmp/aoc2026-day05.db < day05.sql
 ```
 
 从当前目录的 `input05.txt` 读取按钮；每次运行重建 `states`、`buttons` 表。去重后的两部分状态均保存在 `states(part, value)` 中，依次输出两部分答案。官方示例：`4268`、`35332647`。
+
+## Day 6 · Obscured Airfield
+
+Perl：建立无向图，将度数不足四的边界灯作为多源 BFS 起点。奇数边长方形网格中，最后到达的唯一最深点就是中心。时间与空间均为 `O(V+E)`。
+
+```sh
+perl day06.pl < input06.txt
+```
+
+第一部分官方示例：`6`。
