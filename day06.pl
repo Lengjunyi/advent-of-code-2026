@@ -9,31 +9,23 @@ while (<STDIN>) {
     $graph{$u}{$_} = $graph{$_}{$u} = 1 for @neighbors;
 }
 
-sub bfs {
-    my ($start) = @_;
-    my @queue = ($start);
-    my %dist = ($start => 0);
-    for (my $i = 0; $i < @queue; ++$i) {
-        my $u = $queue[$i];
-        for my $v (keys %{$graph{$u}}) {
-            next if exists $dist{$v};
-            $dist{$v} = $dist{$u} + 1;
-            push @queue, $v;
-        }
-    }
-    return \%dist;
-}
-
 my $side = int(sqrt scalar keys %graph) - 1;
-my @corners = sort { $a <=> $b } grep { keys %{$graph{$_}} == 2 } keys %graph;
-my $da = bfs($corners[0]);
-my ($adjacent) = grep { $da->{$_} == $side } @corners;
-my $db = bfs($adjacent);
-my %pos = map {
-    my $y = ($da->{$_} + $db->{$_} - $side) / 2;
-    $_ => [$da->{$_} - $y, $y]
-} keys %graph;
-print((grep { $da->{$_} == $side && $db->{$_} == $side } keys %graph)[0], "\n");
+my ($corner) = grep { keys %{$graph{$_}} == 2 } keys %graph;
+my @grid = ([$corner]);
+my %pos = ($corner => [0, 0]);
+for my $d (1 .. 2 * $side) {
+    for my $x (1 .. $d - 1, 0, $d) {
+        my $y = $d - $x;
+        next if $x > $side || $y > $side;
+        my @parents = ($x ? $grid[$x - 1][$y] : (), $y ? $grid[$x][$y - 1] : ());
+        my ($u) = grep {
+            !exists $pos{$_} && (@parents == 1 || exists $graph{$parents[1]}{$_})
+        } keys %{$graph{$parents[0]}};
+        $grid[$x][$y] = $u;
+        $pos{$u} = [$x, $y];
+    }
+}
+print $grid[$side / 2][$side / 2], "\n";
 
 my @anchors = @ARGV ? @ARGV : (47, 30, 29, 59, 56, 35, 2026);
 my $target = pop @anchors;
