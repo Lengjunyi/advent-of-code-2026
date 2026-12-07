@@ -17,5 +17,7 @@ for line in sys.stdin:
     else:
         rhs = [f"{a}+({int(b)})" for a, b in zip(xy(rule[2]), rule[0].split(","))]
     print("    {" + ", ".join(f"{a} = {b}" for a, b in zip(xy(name), rhs)) + "},")
-print("    maplist(number, [X_SHOVEL, Y_SHOVEL]),")
-print("    format('~w,~w~n', [X_SHOVEL, Y_SHOVEL]).")
+for name in ("SHOVEL", "X"):
+    coords = ", ".join(xy(name))
+    print(f"    maplist(number, [{coords}]), format('~w,~w~n', [{coords}]),")
+print("    true.")
