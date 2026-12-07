@@ -71,3 +71,14 @@ perl day06.pl < input06.txt
 第一部分官方示例：`6`。
 
 第二部分沿用三个定位点的参数格式，实际只需前两点（两轴差值非零且绝对值不同）；官方示例可用 `perl day06.pl 11 20 10 22 12 20 7 < sample.txt`，输出 `6` 和 `12,22`。
+
+## Day 7 · Lava Flows
+
+Prolog：Python helper 只将原输入翻译成 Prolog 程序，坐标关系全部交给 SWI-Prolog 的 `CLP(Q)` 求解。中点写成两端坐标之和除以二，偏移写成坐标加减；保留同名地点的全部约束，支持反向推导和循环关系，有理数精确计算。
+
+```sh
+python3 day07.py < input07.txt > /tmp/aoc2026-day07.pl
+swipl -q -s /tmp/aoc2026-day07.pl
+```
+
+第一部分官方示例：`10185,13797`。生成的 Prolog 程序包含个人输入，不提交到仓库。
