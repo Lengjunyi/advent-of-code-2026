@@ -74,7 +74,7 @@ perl day06.pl < input06.txt
 
 ## Day 7 · Lava Flows
 
-Prolog：Python helper 只将原输入翻译成方程，填入 `day07.template.pl` 模板；加载约束库和输出逻辑均在模板中，坐标关系全部交给 SWI-Prolog 的 `CLP(Q)` 求解。中点写成两端坐标之和除以二，偏移写成坐标加减；保留同名地点的全部约束，支持反向推导和循环关系，有理数精确计算。
+Prolog：Python helper 只将原输入翻译成 `at(P_A, (x,y))`、`from(P_B, (dx,dy), P_A)`、`between(P_C, (P_A,P_B))` 调用，填入 `day07.template.pl` 模板。三个谓词的语义、约束库和输出逻辑均在 Prolog 模板中，坐标关系交给 `CLP(Q)` 求解。保留同名地点的全部约束，支持反向推导和循环关系，有理数精确计算。
 
 ```sh
 python3 day07.py < input07.txt > /tmp/aoc2026-day07.pl

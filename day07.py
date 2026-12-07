@@ -1,18 +1,15 @@
 import sys
 from pathlib import Path
 
-def xy(name):
-    return [f"X_{name}", f"Y_{name}"]
-
-constraints = []
+calls = []
 for line in filter(str.strip, sys.stdin):
     name, _, *rule = line.split()
     if rule[0] == "at":
-        rhs = rule[1].split(",")
+        call = f"at(P_{name}, ({rule[1]}))"
     elif rule[0] == "between":
-        rhs = [f"({a}+{b})/2" for a, b in zip(xy(rule[1]), xy(rule[3]))]
+        call = f"between(P_{name}, (P_{rule[1]}, P_{rule[3]}))"
     else:
-        rhs = [f"{a}+({int(b)})" for a, b in zip(xy(rule[2]), rule[0].split(","))]
-    constraints += [f"{a} = {b}" for a, b in zip(xy(name), rhs)]
+        call = f"from(P_{name}, ({rule[0].replace('+', '')}), P_{rule[2]})"
+    calls.append(call)
 template = Path(__file__).with_name("day07.template.pl").read_text()
-print(template.replace("{{constraints}}", ",\n        ".join(constraints)), end="")
+print(template.replace("{{instructions}}", ",\n    ".join(calls)), end="")
