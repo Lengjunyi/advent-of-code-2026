@@ -102,8 +102,10 @@ bb day08.clj < input08.txt
 TOSA（IREE LLVM CPU）：用 1×1 卷积收集各方向的接口状态，用 3×3 卷积检查四个邻格。损坏格从六种候选形状开始，反复删除无法与邻格候选匹配的形状；相邻接口必须同时连接或同时不连接。边界外视为障碍，收敛后只对唯一确定的格子计算 `基础时间 × (行号 + 1000 × (列号−1))`（行列从一开始）。
 
 ```sh
-python -m pip install numpy iree-base-compiler iree-base-runtime
+python -m pip install numpy iree-base-compiler iree-base-runtime ortools
 python day09.py input09.txt
 ```
 
 第一部分官方示例：`290521`、`50104`、`1853455`。
+
+第二部分复用 TOSA 筛出的候选形状，用 OR-Tools 的单回路约束让每个非障碍格恰好经过一次。程序依次打印两部分耗时。
